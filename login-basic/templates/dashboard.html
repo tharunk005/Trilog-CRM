@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
+    <title>Dashboard · Trilog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="page-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+    <div class="dashboard">
+      <header class="topbar">
+        <a class="brand-mark" href="{{ url_for('dashboard') }}">
+          <span class="trilog-mark" aria-hidden="true">T</span><span>Trilog</span>
+        </a>
+        <div class="user-menu">
+          <span class="avatar" aria-hidden="true">{{ user["username"][:2] }}</span>
+          <div class="user-meta"><strong>{{ user["username"] }}</strong><span>{{ user["email"] }}</span></div>
+          <button type="button" class="btn-ghost" id="logout-btn">Sign out</button>
+        </div>
+      </header>
+      <main>
+        <section class="hero-card trilog-dashboard-hero">
+          <p class="eyebrow">TRILOG WORKSPACE</p>
+          <h1>Welcome back, {{ user["username"] }} 👋</h1>
+          <p>Your workspace is ready. Manage your work securely and keep everything moving from one place.</p>
+          <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Username</span><span class="stat-value">{{ user["username"] }}</span></div>
+            <div class="stat"><span class="stat-label">Email address</span><span class="stat-value">{{ user["email"] }}</span></div>
+            <div class="stat"><span class="stat-label">Member since</span><span class="stat-value">{{ user["created_at"][:10] }}</span></div>
+          </div>
+        </section>
+        <section class="hero-card">
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 style="margin: 0 0 18px; font-size: 1.25rem; letter-spacing: -0.01em">Account security</h2>
+          <ul class="checklist">
+            <li>Passwords are protected using Argon2 hashing.</li>
+            <li>Session cookies use HttpOnly and SameSite protections.</li>
+            <li>CSRF protection is enabled for state-changing requests.</li>
+            <li>Login attempts are rate-limited to help protect your account.</li>
+            <li>Password reset links are single-use and time-limited.</li>
+            <li>Account recovery responses help protect account privacy.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+  </body>
+</html>
