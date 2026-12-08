@@ -24,7 +24,7 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.getenv("DATABASE_PATH", str(BASE_DIR / "app.db")))
-
+S
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-change-this-secret-key")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
