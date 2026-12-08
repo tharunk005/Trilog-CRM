@@ -1,55 +1,191 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="csrf-token" content="{{ csrf_token }}" />
-    <title>Dashboard · Trilog</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
-  </head>
-  <body>
-    <div class="page-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
-    <div class="dashboard">
-      <header class="topbar">
-        <a class="brand-mark" href="{{ url_for('dashboard') }}">
-          <span class="trilog-mark" aria-hidden="true">T</span><span>Trilog</span>
-        </a>
-        <div class="user-menu">
-          <span class="avatar" aria-hidden="true">{{ user["username"][:2] }}</span>
-          <div class="user-meta"><strong>{{ user["username"] }}</strong><span>{{ user["email"] }}</span></div>
-          <button type="button" class="btn-ghost" id="logout-btn">Sign out</button>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #f2d8ff, #ffe4ec);
+            color: #713c60;
+        }
+
+        .card {
+            width: min(90%, 520px);
+            padding: 55px 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.75);
+            border: 1px solid white;
+            border-radius: 30px;
+            box-shadow: 0 20px 70px rgba(180, 90, 140, 0.18);
+            backdrop-filter: blur(15px);
+            animation: appear 1s ease;
+            z-index: 2;
+        }
+
+        .heart {
+            font-size: 75px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.3rem, 8vw, 3.5rem);
+            color: #ed5793;
+            margin: 20px 0;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            color: #9c5380;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .kiss {
+            font-size: 48px;
+            margin: 15px;
+            animation: bounce 1.5s infinite;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff75aa, #d879d9);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(220, 100, 160, 0.25);
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-115vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="card">
+
+        <div class="heart">💗</div>
+
+        <h1>Yessssss!</h1>
+
+        <h2>YOU LOGGED INNNN!! 🥹</h2>
+
+        <div class="message">
+            <p>And now there's something you should know...</p>
+
+            <p><strong>Tharun loves you tooooo!</strong> ❤️</p>
+
+            <p>Like soooo much more than words can explain.</p>
         </div>
-      </header>
-      <main>
-        <section class="hero-card trilog-dashboard-hero">
-          <p class="eyebrow">TRILOG WORKSPACE</p>
-          <h1>Welcome back, {{ user["username"] }} 👋</h1>
-          <p>Your workspace is ready. Manage your work securely and keep everything moving from one place.</p>
-          <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
-          <div class="stats">
-            <div class="stat"><span class="stat-label">Username</span><span class="stat-value">{{ user["username"] }}</span></div>
-            <div class="stat"><span class="stat-label">Email address</span><span class="stat-value">{{ user["email"] }}</span></div>
-            <div class="stat"><span class="stat-label">Member since</span><span class="stat-value">{{ user["created_at"][:10] }}</span></div>
-          </div>
-        </section>
-        <section class="hero-card">
-          <p class="eyebrow">YOUR WORKSPACE</p>
-          <h2 style="margin: 0 0 18px; font-size: 1.25rem; letter-spacing: -0.01em">Account security</h2>
-          <ul class="checklist">
-            <li>Passwords are protected using Argon2 hashing.</li>
-            <li>Session cookies use HttpOnly and SameSite protections.</li>
-            <li>CSRF protection is enabled for state-changing requests.</li>
-            <li>Login attempts are rate-limited to help protect your account.</li>
-            <li>Password reset links are single-use and time-limited.</li>
-            <li>Account recovery responses help protect account privacy.</li>
-          </ul>
-        </section>
-      </main>
-    </div>
-    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
-  </body>
+
+        <div class="kiss">😘💋</div>
+
+        <button onclick="showLove()">
+            One more kiss? 💋
+        </button>
+
+        <p id="extra-message" class="footer">
+            Made with all my love, just for you ❤️
+        </p>
+
+        <p class="footer">
+            Logged in as {{ user["username"] }} 
+        </p>
+
+    </main>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.innerHTML = ["❤️", "💕", "💗", "💖", "💘"][
+                Math.floor(Math.random() * 5)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 9000);
+        }
+
+        setInterval(createHeart, 350);
+
+        function showLove() {
+            document.getElementById("extra-message").innerHTML =
+                "MWAAAAAAAAAHHHH!! 😘💋💕<br>Sending you a million kisses!! ❤️";
+
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        }
+    </script>
+
+</body>
 </html>
